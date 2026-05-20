@@ -12,6 +12,7 @@ def main():
     dt = 0
     player = Player(SCREEN_WIDTH/2, SCREEN_HEIGHT/2)
     while True:
+        player.update(dt)
         log_state()
         for event in pygame.event.get():
             print(dt)
