@@ -4,6 +4,8 @@ from logger import log_state
 from player import Player
 from asteroidfield import AsteroidField
 from asteroids import Asteroid
+from logger import log_event
+import sys
 
 
 def main():
@@ -26,6 +28,13 @@ def main():
     while True:
         for thing in updatable:
             thing.update(dt)
+
+        for item in asteroids:
+            if item.collides_with(player):
+                log_event("player_hit")
+                print("Game over!")
+                sys.exit()
+
         log_state()
         for event in pygame.event.get():
             print(dt)
